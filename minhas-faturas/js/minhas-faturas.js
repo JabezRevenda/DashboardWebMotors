@@ -6,36 +6,45 @@
 (function () {
   'use strict';
 
-  /* ---------------- Dados (mock) ---------------- */
+  /* ---------------- Dados (cenário) ----------------
+     Fatura de dezembro/2026:
+       Plano 1.0 ............................ R$ 550,00
+       1 CNPJ adicional (adicional do plano)  R$ 100,00
+       Nota Fiscal (recurso adicional) ...... R$ 200,00
+       Total ................................ R$ 850,00
+  */
   var MES = { nome: 'Dezembro/2026', curto: 'dezembro' };
-  var PLANO = { nome: '2018 - Pacote 1.0', valor: 550 };
+  var PLANO = { nome: 'Plano 1.0', valor: 550 };
 
-  // incluído no plano, uso atual, tamanho do pacote adicional e preço mensal do pacote
+  // inc: incluído no plano · used: uso atual · step/price: pacote adicional e preço mensal
+  // extra: pacotes adicionais já contratados
   var LIMITES = [
-    { label: 'Usuários',            icon: 'users',      unit: 'usuários', inc: 10, used: 60,   step: 1,  price: 50,  stepLabel: '1 usuário',   sfx: '' },
-    { label: 'Veículos em estoque', icon: 'car',        unit: 'veículos', inc: 50, used: 1000, step: 50, price: 100, stepLabel: '50 veículos', sfx: '' },
-    { label: 'CNPJ',                icon: 'building',   unit: 'CNPJ',     inc: 1,  used: 6,    step: 1,  price: 100, stepLabel: '1 CNPJ',      sfx: '' },
-    { label: 'Armazenamento',       icon: 'hard-drive', unit: 'GB',       inc: 2,  used: 2,    step: 1,  price: 15,  stepLabel: '1 GB',        sfx: ' GB' }
+    { label: 'Usuários',            icon: 'users',      unit: 'usuários', one: 'usuário', inc: 10, used: 8,  step: 1,  price: 50,  stepLabel: '1 usuário',   sfx: '',    extra: 0 },
+    { label: 'Veículos em estoque', icon: 'car',        unit: 'veículos', one: 'veículo', inc: 50, used: 42, step: 50, price: 100, stepLabel: '50 veículos', sfx: '',    extra: 0 },
+    { label: 'CNPJ',                icon: 'building',   unit: 'CNPJ',     one: 'CNPJ',    inc: 1,  used: 2,  step: 1,  price: 100, stepLabel: '1 CNPJ',      sfx: '',    extra: 1 },
+    { label: 'Armazenamento',       icon: 'hard-drive', unit: 'GB',       one: 'GB',      inc: 2,  used: 1,  step: 1,  price: 15,  stepLabel: '1 GB',        sfx: ' GB', extra: 0 }
   ];
 
+  // [nome, valor mensal, contratado]
   var ADICIONAIS = [
-    ['Agente de IA SDR', 996],
-    ['Assinatura eletrônica integração', 50],
-    ['Busca de placas na base Denatran', 50],
-    ['Chave do ChatGPT', 100],
-    ['Conciliação Bancária', 50],
-    ['Consulta Veicular (Union Solutions)', 30],
-    ['IA Whatsapp', 0],
-    ['Renave', 30],
-    ['Vistoria', 90]
+    ['Nota Fiscal', 200, true],
+    ['Agente de IA SDR', 996, false],
+    ['Assinatura eletrônica integração', 50, false],
+    ['Busca de placas na base Denatran', 50, false],
+    ['Chave do ChatGPT', 100, false],
+    ['Conciliação Bancária', 50, false],
+    ['Consulta Veicular (Union Solutions)', 30, false],
+    ['IA Whatsapp', 0, false],
+    ['Renave', 30, false],
+    ['Vistoria', 90, false]
   ];
 
   /* ---------------- Estado ---------------- */
   var state = {
-    base:   ADICIONAIS.map(function () { return true; }), // recursos confirmados
-    active: ADICIONAIS.map(function () { return true; }), // recursos em edição
-    exBase: LIMITES.map(function () { return 0; }),        // pacotes adicionais confirmados
-    ex:     LIMITES.map(function () { return 0; }),        // pacotes adicionais em edição
+    base:   ADICIONAIS.map(function (a) { return a[2]; }), // recursos confirmados
+    active: ADICIONAIS.map(function (a) { return a[2]; }), // recursos em edição
+    exBase: LIMITES.map(function (l) { return l.extra; }),  // pacotes adicionais confirmados
+    ex:     LIMITES.map(function (l) { return l.extra; }),  // pacotes adicionais em edição
     saved:  false
   };
 
@@ -69,6 +78,18 @@
   }
 
   /* ---------------- Render ---------------- */
+  function detail(txt) { return txt ? '<span class="rm-breakdown__detail">' + esc(txt) + '</span>' : ''; }
+  function extrasDetail() {
+    return LIMITES.map(function (l, i) {
+      var n = state.ex[i] * l.step;
+      return n > 0 ? num(n) + ' ' + (n === 1 ? l.one : l.unit) : null;
+    }).filter(Boolean).join(' · ');
+  }
+  function recursosDetail() {
+    var names = ADICIONAIS.filter(function (a, i) { return state.active[i]; }).map(function (a) { return a[0]; });
+    return names.length > 3 ? names.slice(0, 3).join(', ') + ' e +' + (names.length - 3) : names.join(', ');
+  }
+
   function renderResumo(t) {
     var delta = t.total - t.antes;
     return '' +
@@ -81,9 +102,9 @@
         '</div>' +
         '<div class="rm-card rm-breakdown">' +
           '<div class="rm-breakdown__title">Como esse valor é formado</div>' +
-          '<div class="rm-breakdown__row"><span class="rm-breakdown__label"><span class="rm-breakdown__num">1</span>Pacote 1.0 (plano mensal)</span>' + moneyCell(PLANO.valor) + '</div>' +
-          '<div class="rm-breakdown__row"><span class="rm-breakdown__label"><span class="rm-breakdown__num">1</span>Adicionais do plano</span>' + moneyCell(t.extras) + '</div>' +
-          '<div class="rm-breakdown__row"><span class="rm-breakdown__label"><span class="rm-breakdown__num">2</span>Recursos adicionais ativos</span>' + moneyCell(t.adicionais) + '</div>' +
+          '<div class="rm-breakdown__row"><span class="rm-breakdown__label"><span class="rm-breakdown__num">1</span><span>' + esc(PLANO.nome) + ' (plano mensal)</span></span>' + moneyCell(PLANO.valor) + '</div>' +
+          '<div class="rm-breakdown__row"><span class="rm-breakdown__label"><span class="rm-breakdown__num">1</span><span>Adicionais do plano' + detail(extrasDetail()) + '</span></span>' + moneyCell(t.extras) + '</div>' +
+          '<div class="rm-breakdown__row"><span class="rm-breakdown__label"><span class="rm-breakdown__num">2</span><span>Recursos adicionais ativos' + detail(recursosDetail()) + '</span></span>' + moneyCell(t.adicionais) + '</div>' +
           '<div class="rm-breakdown__row rm-breakdown__row--total"><span>Total a pagar</span>' + moneyCell(t.total, { strong: true }) + '</div>' +
         '</div>' +
       '</section>';
@@ -96,7 +117,7 @@
     var w1 = over ? (cap / l.used) * 100 : (l.used / cap) * 100;
     var w2 = over ? 100 - w1 : 0;
     var extraUnits = x * l.step;
-    var breakdown = extraUnits > 0 ? num(l.inc) + ' do plano + ' + num(extraUnits) + ' adicionais' : 'Incluídos no plano';
+    var breakdown = extraUnits > 0 ? num(l.inc) + ' do plano + ' + num(extraUnits) + (extraUnits === 1 ? ' adicional' : ' adicionais') : 'Incluídos no plano';
     var status = over
       ? '<span class="rm-badge rm-badge--primary">' + icon('warning') + num(l.used - cap) + l.sfx + ' acima do limite</span>'
       : '<span class="rm-badge rm-badge--success">' + icon('circle-check') + 'Dentro do limite</span>';
