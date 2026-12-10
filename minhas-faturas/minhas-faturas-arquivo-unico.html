@@ -31,6 +31,12 @@
 
   --rm-navbar-rate: #FF9812;      /* exclusivo do item "Avalie esta página" da navbar — não usar no conteúdo */
 
+  /* ---------- Cores da página (iguais ao sistema atual) ---------- */
+  --rm-teal-600: #0E6B80;         /* hover */
+  --rm-teal-500: #117D95;         /* links, ícone do breadcrumb, botão "Meu cartão" */
+  --rm-cancel-600: #C23F2F;       /* hover */
+  --rm-cancel-500: #D84A38;       /* botão "Cancelar assinatura" */
+
   /* ---------- Papéis (use estes nos componentes) ---------- */
   --rm-primary:       var(--rm-red-500);   /* ação principal, destaques, números de etapa */
   --rm-primary-hover: var(--rm-red-600);
@@ -39,15 +45,15 @@
   --rm-ink:           var(--rm-navy-900);  /* superfícies escuras, valores, botões secundários fortes */
   --rm-ink-hover:     var(--rm-navy-800);
   --rm-ink-soft:      var(--rm-navy-50);
-  --rm-link:          var(--rm-red-500);
-  --rm-link-hover:    var(--rm-red-600);
+  --rm-link:          var(--rm-teal-500);  /* links seguem o sistema atual */
+  --rm-link-hover:    var(--rm-teal-600);
 
   /* ---------- Cores · Neutros ---------- */
   --rm-bg:          #F7F7FF;      /* fundo das páginas, cabeçalho do modal, linhas de total */
   --rm-surface:     #FFFFFF;
   --rm-line:        #E9E9F5;      /* bordas de cards e linhas de tabela */
   --rm-line-strong: #DBDFE6;      /* borda inferior do cabeçalho de tabela */
-  --rm-divider:     #E1E4EB;      /* linha abaixo do título da página */
+  --rm-divider:     #DBDFE6;      /* linha abaixo do título da página */
   --rm-gray-50:     #F9F9F9;
   --rm-gray-100:    #E5E5E5;      /* botão secundário, rodapé do modal */
   --rm-gray-300:    #C9CDD6;
@@ -61,8 +67,7 @@
 
   /* ---------- Cores · Feedback ---------- */
   --rm-success-700: #1D6E40;
-  --rm-success-500: #269957;      /* tag "Finalizado", ícones de sucesso */
-  --rm-success-400: #4BAA73;      /* pílula "PAGO" */
+  --rm-success-500: #269957;      /* pílula "PAGO", tag "Finalizado" */
   --rm-success-50:  #E6F4EC;
 
   /* Erros e valores negativos usam o próprio vermelho da marca */
@@ -125,7 +130,7 @@
   --rm-modal-w:    980px;
   --rm-modal-top:  34px;
   --rm-modal-gap-bottom: 32px;
-  --rm-ctl-h:      36px;    /* altura padrão de botões */
+  --rm-ctl-h:      37px;    /* altura padrão de botões */
 
   /* ---------- Camadas ---------- */
   --rm-z-dropdown: 1000;
@@ -228,7 +233,7 @@ body.rm-body {
 .rm-page__title {
   margin: 0; padding-bottom: 6px;
   font-size: var(--rm-fs-2xl); font-weight: var(--rm-fw-medium); line-height: 1.3;
-  color: var(--rm-text);
+  color: var(--rm-text-strong);
   border-bottom: 1px solid var(--rm-divider);
 }
 .rm-breadcrumb { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--rm-fs-md); }
@@ -238,7 +243,7 @@ body.rm-body {
   border-right: 2px solid var(--rm-text); border-top: 2px solid var(--rm-text);
   transform: rotate(45deg);
 }
-.rm-breadcrumb .rm-icon { color: var(--rm-primary); font-size: 16px; }
+.rm-breadcrumb .rm-icon { color: var(--rm-link); font-size: 16px; }
 .rm-breadcrumb [aria-current] { color: var(--rm-text); }
 
 .rm-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin-top: 18px; }
@@ -258,15 +263,19 @@ body.rm-body {
 .rm-btn .rm-icon { font-size: .9em; }
 .rm-btn--primary   { background: var(--rm-primary); color: #fff !important; }
 .rm-btn--primary:hover { background: var(--rm-primary-hover); }
-.rm-btn--secondary { background: var(--rm-gray-100); color: var(--rm-text) !important; }
+.rm-btn--secondary { background: var(--rm-gray-100); color: #333333 !important; }
 .rm-btn--secondary:hover { background: #DADADA; }
+.rm-btn--teal      { background: var(--rm-teal-500); color: #fff !important; }
+.rm-btn--teal:hover { background: var(--rm-teal-600); }
+.rm-btn--danger    { background: var(--rm-cancel-500); color: #fff !important; }
+.rm-btn--danger:hover { background: var(--rm-cancel-600); }
 .rm-btn--dark      { background: var(--rm-ink); color: #fff !important; }
 .rm-btn--dark:hover { background: var(--rm-ink-hover); }
 .rm-btn--outline-dark { background: #fff; border-color: var(--rm-ink); color: var(--rm-ink) !important; }
 .rm-btn--outline-dark:hover { background: var(--rm-ink-soft); }
 .rm-btn--outline-danger { background: #fff; border-color: var(--rm-primary); color: var(--rm-primary) !important; }
 .rm-btn--outline-danger:hover { background: var(--rm-primary-soft); }
-.rm-btn--sm { min-height: 22px; padding: 0 7px; gap: 4px; font-size: var(--rm-fs-md); border-radius: var(--rm-radius-sm); }
+.rm-btn--sm { min-height: 23px; padding: 0 7px; gap: 4px; font-size: var(--rm-fs-md); border-radius: var(--rm-radius-sm); }
 .rm-btn--md { min-height: 30px; padding: 0 12px; font-size: var(--rm-fs-md); }
 .rm-btn--strong { font-weight: var(--rm-fw-bold); }
 .rm-btn--square { width: var(--rm-ctl-h); padding: 0; flex: none; }
@@ -285,7 +294,7 @@ body.rm-body {
   font-size: var(--rm-fs-xs); font-weight: var(--rm-fw-semibold); line-height: 1.35;
   white-space: nowrap;
 }
-.rm-badge--paid    { background: var(--rm-success-400); color: #fff; text-transform: uppercase; letter-spacing: .02em; }
+.rm-badge--paid    { background: var(--rm-success-500); color: #fff; text-transform: uppercase; letter-spacing: .02em; padding: 1px 9px; }
 .rm-badge--success { background: var(--rm-success-50); color: var(--rm-success-700); }
 .rm-badge--danger  { background: var(--rm-danger-50);  color: var(--rm-danger-700); }
 .rm-badge--neutral { background: #EEEEF3; color: var(--rm-text); }
@@ -309,7 +318,8 @@ body.rm-body {
 
 /* Lista (Minhas Faturas) — cabeçalho lilás, linhas brancas */
 .rm-table--list thead th { background: var(--rm-line); padding: 4px 6px; }
-.rm-table--list tbody td { background: var(--rm-surface); padding: 4px 6px; border-bottom: 1px solid var(--rm-line); }
+.rm-table--list tbody td { background: var(--rm-surface); padding: 5px 6px; }
+.rm-table--list tbody tr + tr td { border-top: 1px solid var(--rm-line); }
 
 /* Detalhe (modal) — cabeçalho com borda, linhas com divisória */
 .rm-table--detail thead th { padding: 6px 6px; border-top: 1px solid var(--rm-line); border-bottom: 1px solid var(--rm-line-strong); }
@@ -620,9 +630,9 @@ body.rm-body {
   </nav>
 
   <div class="rm-toolbar">
-    <button type="button" class="rm-btn rm-btn--dark">Meu cartão</button>
+    <button type="button" class="rm-btn rm-btn--teal">Meu cartão</button>
     <button type="button" class="rm-btn rm-btn--secondary">Notas fiscais</button>
-    <button type="button" class="rm-btn rm-btn--outline-danger">Cancelar assinatura</button>
+    <button type="button" class="rm-btn rm-btn--danger">Cancelar assinatura</button>
   </div>
 
   <p class="rm-results-info">Exibindo 1-1 de 1 resultado.</p>
@@ -638,7 +648,7 @@ body.rm-body {
       <tbody>
         <tr>
           <td class="is-nowrap">Dezembro/2026</td>
-          <td><a href="#" data-open-fatura>Fatura Ref. Dezembro/2026 35355 - PARAGUAI VEICULOS</a></td>
+          <td><a href="#" data-open-fatura>Fatura Ref. Dezembro/2026 35355 - PARAGUAI VEICULOS + Franquia de notas</a></td>
           <td class="rm-num is-nowrap" data-list-total>R$ 850,00</td>
           <td class="is-center"><span class="rm-badge rm-badge--paid">Pago</span></td>
           <td class="is-right">

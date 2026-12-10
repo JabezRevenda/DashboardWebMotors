@@ -15,11 +15,18 @@ Abra `index.html` direto no navegador (funciona via `file://`). A fonte Nunito v
 
 ## Paleta
 
-As cores são as da navbar do Revenda Mais:
+**Página e lista de faturas: iguais ao sistema atual**
 
-- **Vermelho `#E22446`** (`--rm-primary`): ação principal, links, números de etapa, total a pagar, uso acima do limite.
-- **Azul-escuro `#2E2E3A`** (`--rm-ink`): navbar, card de total, botões de ação recorrentes, valores.
-- Fundo `#F7F7FF`, bordas `#E9E9F5`, texto `#3C4857`.
+- Links, ícone do breadcrumb e botão "Meu cartão": `#117D95` (`--rm-teal-500`).
+- Botão "Notas fiscais": fundo `#E5E5E5`, texto `#333333`.
+- Botão "Cancelar assinatura": `#D84A38` (`--rm-cancel-500`).
+- Pílula "PAGO": `#269957`. Botão "Ações": `#2E2E3A`.
+- Título `#222222`, linha do título `#DBDFE6`, fundo `#F7F7FF`, cabeçalho da lista `#E9E9F5`, texto `#3C4857`.
+
+**Conteúdo novo (modal da fatura): cores da navbar**
+
+- **Vermelho `#E22446`** (`--rm-primary`): ação principal, números de etapa, total a pagar, uso acima do limite.
+- **Azul-escuro `#2E2E3A`** (`--rm-ink`): card de total, botões de ação recorrentes, valores.
 
 ## Cenário de exemplo
 

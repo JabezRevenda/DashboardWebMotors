@@ -111,8 +111,8 @@
       <h2>Princípios</h2>
       <p>O que faz uma tela "parecer Revenda Mais".</p>
       <div class="ds-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
-        <div class="rm-card" style="padding:16px"><b style="color:var(--rm-text-strong)">As cores são as da navbar</b><p class="rm-section__desc">Azul-escuro <code>#2E2E3A</code> e vermelho <code>#E22446</code>, mais branco e cinzas. Nenhuma outra cor de marca entra no conteúdo das telas (o laranja da estrela fica só no item "Avalie esta página" da navbar).</p></div>
-        <div class="rm-card" style="padding:16px"><b style="color:var(--rm-text-strong)">Vermelho destaca, azul-escuro sustenta</b><p class="rm-section__desc">Vermelho (<code>--rm-primary</code>) para a ação principal, links, números de etapa e o total a pagar. Azul-escuro (<code>--rm-ink</code>) para superfícies de destaque, valores e botões de ação recorrentes.</p></div>
+        <div class="rm-card" style="padding:16px"><b style="color:var(--rm-text-strong)">Página igual ao sistema, conteúdo novo nas cores da navbar</b><p class="rm-section__desc">O cabeçalho da página e a lista ficam exatamente como no sistema atual (links e "Meu cartão" em <code>#117D95</code>, "Cancelar assinatura" em <code>#D84A38</code>, "PAGO" em <code>#269957</code>). O conteúdo novo, como o modal da fatura, usa azul-escuro <code>#2E2E3A</code> e vermelho <code>#E22446</code>.</p></div>
+        <div class="rm-card" style="padding:16px"><b style="color:var(--rm-text-strong)">Vermelho destaca, azul-escuro sustenta</b><p class="rm-section__desc">Vermelho (<code>--rm-primary</code>) para a ação principal, números de etapa e o total a pagar. Azul-escuro (<code>--rm-ink</code>) para superfícies de destaque, valores e botões de ação recorrentes.</p></div>
         <div class="rm-card" style="padding:16px"><b style="color:var(--rm-text-strong)">Fundo lilás muito claro</b><p class="rm-section__desc">Páginas, cabeçalho do modal e linhas de total usam <code>#F7F7FF</code>; cards e tabelas ficam em branco com borda <code>#E9E9F5</code>.</p></div>
         <div class="rm-card" style="padding:16px"><b style="color:var(--rm-text-strong)">Dinheiro em duas colunas</b><p class="rm-section__desc">"R$" à esquerda e o valor à direita, em azul-escuro; o total a pagar em vermelho. Ver <a href="#dinheiro">Valor monetário</a>.</p></div>
       </div>
@@ -125,7 +125,7 @@
       <div data-swatches></div>
       <div class="ds-do" style="margin-top:14px">
         <div class="ok"><b>Faça</b>Use um único botão vermelho sólido por área (a ação principal, como "Confirmar alterações"). Ações repetidas em lista ficam em azul-escuro; ações destrutivas em contorno vermelho. Texto vermelho sobre fundo claro usa <code>--rm-red-700</code>.</div>
-        <div class="no"><b>Evite</b>Cores fora da paleta da navbar (laranja, verde-azulado, azul, roxo) no conteúdo das telas. Uso acima do limite e avisos também usam o vermelho. O azul do botão de chat é do widget de atendimento, não da marca. Evite texto pequeno branco sobre <code>--rm-success-400</code> (contraste &lt; 4,5:1): ele existe só para manter a pílula "PAGO" igual à atual.</div>
+        <div class="no"><b>Evite</b>Usar as cores da página (<code>--rm-teal-500</code>, <code>--rm-cancel-500</code>) dentro do conteúdo novo: elas existem para manter o cabeçalho e a lista iguais ao sistema atual. Laranja só na estrela da navbar; uso acima do limite e avisos usam o vermelho. O azul do botão de chat é do widget de atendimento, não da marca.</div>
       </div>
     </section>
 
@@ -214,9 +214,9 @@
   <li aria-current="page">Visualizar</li>
 </ol>
 <div class="rm-toolbar">
-  <button type="button" class="rm-btn rm-btn--dark">Meu cartão</button>
+  <button type="button" class="rm-btn rm-btn--teal">Meu cartão</button>
   <button type="button" class="rm-btn rm-btn--secondary">Notas fiscais</button>
-  <button type="button" class="rm-btn rm-btn--outline-danger">Cancelar assinatura</button>
+  <button type="button" class="rm-btn rm-btn--danger">Cancelar assinatura</button>
 </div>
         </div>
       </div>
@@ -225,7 +225,7 @@
     <!-- ============================== BOTÕES ============================== -->
     <section class="ds-section" id="botoes">
       <h2>Botões</h2>
-      <p>Altura 36 px, raio 4 px, texto 15 px. Variantes de cor + tamanhos <code>--sm</code> (22 px, ações em tabela) e <code>--md</code> (30 px).</p>
+      <p>Altura 37 px, raio 4 px, texto 15 px. Variantes de cor + tamanhos <code>--sm</code> (23 px, ações em tabela) e <code>--md</code> (30 px). <code>--teal</code> e <code>--danger</code> são os botões da barra da página, iguais ao sistema atual; no conteúdo novo use as demais.</p>
       <div class="ds-example">
         <div class="ds-example__preview ds-example__preview--white" data-example>
 <div class="ds-row">
@@ -235,6 +235,10 @@
   <button type="button" class="rm-btn rm-btn--outline-dark">Contorno escuro</button>
   <button type="button" class="rm-btn rm-btn--outline-danger">Remover</button>
   <button type="button" class="rm-btn rm-btn--primary" disabled>Desabilitado</button>
+</div>
+<div class="ds-row" style="margin-top:12px">
+  <button type="button" class="rm-btn rm-btn--teal">Meu cartão (página)</button>
+  <button type="button" class="rm-btn rm-btn--danger">Cancelar assinatura (página)</button>
 </div>
 <div class="ds-row" style="margin-top:12px">
   <button type="button" class="rm-btn rm-btn--dark"><svg class="rm-icon"><use href="#i-plus"></use></svg>Incluir</button>
@@ -279,7 +283,7 @@
   <tbody>
     <tr>
       <td>Dezembro/2026</td>
-      <td><a href="#">Fatura Ref. Dezembro/2026 35355 - PARAGUAI VEICULOS</a></td>
+      <td><a href="#">Fatura Ref. Dezembro/2026 35355 - PARAGUAI VEICULOS + Franquia de notas</a></td>
       <td class="rm-num">R$ 1.946,00</td>
       <td class="is-center"><span class="rm-badge rm-badge--paid">Pago</span></td>
       <td class="is-right"><button type="button" class="rm-btn rm-btn--dark rm-btn--sm">Ações <svg class="rm-icon"><use href="#i-chevron-down"></use></svg></button></td>
@@ -452,11 +456,12 @@
 (function () {
   /* ---------- Paleta ---------- */
   var groups = [
-    ['Vermelho Revenda Mais (--rm-primary)', [['--rm-red-500', 'Menu, IA Operações, ação principal, links, total a pagar'], ['--rm-red-600', 'Hover'], ['--rm-red-700', 'Texto vermelho sobre fundo claro'], ['--rm-red-100', 'Bordas suaves'], ['--rm-red-50', 'Fundos suaves']]],
+    ['Vermelho Revenda Mais (--rm-primary)', [['--rm-red-500', 'Menu, IA Operações, ação principal, total a pagar'], ['--rm-red-600', 'Hover'], ['--rm-red-700', 'Texto vermelho sobre fundo claro'], ['--rm-red-100', 'Bordas suaves'], ['--rm-red-50', 'Fundos suaves']]],
     ['Azul-escuro Revenda Mais (--rm-ink)', [['--rm-navy-900', 'Navbar, card de total, botões escuros, valores'], ['--rm-navy-800', 'Hover'], ['--rm-navy-700', 'Texto escuro secundário'], ['--rm-navy-100', 'Bordas suaves'], ['--rm-navy-50', 'Fundos suaves']]],
+    ['Página (iguais ao sistema atual)', [['--rm-teal-500', 'Links, ícone do breadcrumb, "Meu cartão"'], ['--rm-teal-600', 'Hover'], ['--rm-cancel-500', '"Cancelar assinatura"'], ['--rm-cancel-600', 'Hover'], ['--rm-success-500', 'Pílula "PAGO"']]],
     ['Neutros', [['--rm-bg', 'Fundo de página e cabeçalho do modal'], ['--rm-surface', 'Cards e tabelas'], ['--rm-line', 'Bordas e cabeçalho de lista'], ['--rm-line-strong', 'Borda de cabeçalho de tabela'], ['--rm-divider', 'Linha do título da página'], ['--rm-gray-100', 'Botão secundário'], ['--rm-gray-500', 'Texto desabilitado']]],
-    ['Texto', [['--rm-text', 'Texto padrão'], ['--rm-text-strong', 'Rótulos em negrito'], ['--rm-text-muted', 'Títulos de cards do dashboard'], ['--rm-text-soft', 'Textos de apoio']]],
-    ['Feedback', [['--rm-success-500', 'Tag "Finalizado"'], ['--rm-success-400', 'Pílula "PAGO"'], ['--rm-success-700', 'Texto de sucesso'], ['--rm-success-50', 'Fundo de sucesso'], ['--rm-info-500', 'Botão de chat (widget externo)']]]
+    ['Texto', [['--rm-text', 'Texto padrão'], ['--rm-text-strong', 'Título da página, rótulos em negrito'], ['--rm-text-muted', 'Títulos de cards do dashboard'], ['--rm-text-soft', 'Textos de apoio']]],
+    ['Feedback', [['--rm-success-500', 'Tag "Finalizado"'], ['--rm-success-700', 'Texto de sucesso'], ['--rm-success-50', 'Fundo de sucesso'], ['--rm-info-500', 'Botão de chat (widget externo)']]]
   ];
   var css = getComputedStyle(document.documentElement);
   function hex(v) { return css.getPropertyValue(v).trim().toUpperCase(); }
