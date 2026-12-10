@@ -91,6 +91,10 @@
     <a href="#dinheiro">Valor monetário</a>
     <a href="#cards">Cards</a>
     <a href="#uso">Uso do plano</a>
+    <a href="#valor">Box de valor</a>
+    <a href="#itens">Itens da fatura</a>
+    <a href="#abas">Abas</a>
+    <a href="#boleto">Boleto e extrato</a>
     <a href="#alertas">Alertas</a>
     <a href="#modal">Modal</a>
     <h4>Padrões</h4>
@@ -103,7 +107,7 @@
         <h1>Design System Revenda Mais</h1>
         <p>Tokens e componentes extraídos das telas atuais do sistema (navbar, Dashboard e Minhas Faturas) para que novas telas, como o redesenho de Minhas Faturas, mantenham a identidade visual. Tudo vive em <code>css/revendamais-ds.css</code>, com prefixo <code>.rm-</code> e variáveis <code>--rm-*</code>.</p>
       </div>
-      <span class="rm-badge rm-badge--primary">v1.1 · dezembro/2026</span>
+      <span class="rm-badge rm-badge--primary">v1.2 · dezembro/2026</span>
     </div>
 
     <!-- ============================== PRINCÍPIOS ============================== -->
@@ -414,6 +418,138 @@
       </div>
     </section>
 
+    <!-- ============================== BOX DE VALOR ============================== -->
+    <section class="ds-section" id="valor">
+      <h2>Box de valor</h2>
+      <p>Toda versão da fatura abre com o box de valor: o total em destaque, a situação (em aberto ou paga, com a data), como o valor é formado e as ações de boleto e extrato. Com alterações não confirmadas, aparece a prévia <code>.rm-preview</code>. O preço do plano nunca vira número gigante: ele aparece como linha da composição ou numa etiqueta <code>.rm-chip</code>.</p>
+      <div class="ds-example">
+        <div class="ds-example__preview" data-example>
+<div class="ds-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <div class="rm-hero-card">
+    <div class="rm-hero-card__label">Total da fatura de dezembro</div>
+    <div class="rm-hero-card__value">R$ 850,00</div>
+    <span class="rm-status rm-status--aberto"><span class="rm-status__dot"></span><span>Em aberto · vence em <b>15/12/2026</b></span></span>
+    <span class="rm-preview"><svg class="rm-icon"><use href="#i-warning"></use></svg>Prévia com alterações · antes <s>R$ 800,00</s></span>
+    <div class="rm-actions">
+      <button type="button" class="rm-btn rm-btn--primary rm-btn--strong"><svg class="rm-icon"><use href="#i-barcode"></use></svg>Emitir boleto</button>
+      <button type="button" class="rm-btn rm-btn--ghost-light"><svg class="rm-icon"><use href="#i-file-lines"></use></svg>Ver extrato</button>
+    </div>
+  </div>
+  <div class="rm-card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+    <span class="rm-status rm-status--paga"><span class="rm-status__dot"></span><span>Paga em <b>08/12/2026</b></span></span>
+    <div class="rm-actions">
+      <button type="button" class="rm-btn rm-btn--outline-dark"><svg class="rm-icon"><use href="#i-barcode"></use></svg>2ª via do boleto</button>
+      <button type="button" class="rm-btn rm-btn--outline-dark"><svg class="rm-icon"><use href="#i-file-lines"></use></svg>Ver extrato</button>
+    </div>
+    <div class="ds-row">
+      <span class="rm-chip"><svg class="rm-icon"><use href="#i-box-open"></use></svg><span>Plano 1.0 · <b>R$ 550,00</b>/mês</span></span>
+      <span class="rm-chip rm-chip--primary"><span>2 itens · <b>R$ 300,00</b>/mês</span></span>
+    </div>
+    <div class="ds-row">
+      <span class="rm-price">R$ 200,00<small>/mês</small></span>
+      <span class="rm-price rm-price--free">Grátis</span>
+      <span class="rm-badge rm-badge--ink">Em aberto</span>
+      <span class="rm-badge rm-badge--success"><svg class="rm-icon"><use href="#i-circle-check"></use></svg>Paga</span>
+      <span class="rm-badge rm-badge--open">Em aberto</span>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ITENS ============================== -->
+    <section class="ds-section" id="itens">
+      <h2>Itens: incluído, contratado e disponível</h2>
+      <p>As três perguntas da fatura usam a mesma linha <code>.rm-item</code>, com a cor do ícone dizendo a qual grupo o item pertence: azul-escuro claro = <b>incluído no plano</b>, vermelho claro = <b>contratado além do plano</b>, contorno = <b>disponível para contratar</b>. O preço fica sempre na última coluna, alinhado. Itens pendentes ganham anel vermelho no ícone e uma badge ("Será contratado", "Será removido").</p>
+      <div class="ds-example">
+        <div class="ds-example__preview" data-example>
+<div class="rm-items rm-items--card">
+  <div class="rm-item">
+    <span class="rm-item__icon rm-item__icon--plan"><svg class="rm-icon"><use href="#i-users"></use></svg></span>
+    <div class="rm-item__main"><div class="rm-item__name"><span class="rm-item__label">Usuários</span></div><div class="rm-item__desc">10 usuários no plano</div></div>
+    <div class="rm-item__side rm-item__side--solo"><div class="rm-usage-inline"><div class="rm-progress rm-progress--thin" role="img" aria-label="8 de 10 em uso"><div class="rm-progress__bar" style="width:80%"></div></div><span><b>8</b> de 10 em uso</span></div></div>
+  </div>
+  <div class="rm-item">
+    <span class="rm-item__icon rm-item__icon--mine"><svg class="rm-icon"><use href="#i-building"></use></svg></span>
+    <div class="rm-item__main"><div class="rm-item__name"><span class="rm-item__label">CNPJ adicional</span></div><div class="rm-item__desc">1 CNPJ além do plano</div></div>
+    <div class="rm-item__side"><div class="rm-item__ctrl"><div class="rm-qty" role="group" aria-label="CNPJ adicional"><button type="button" class="rm-qty__btn" aria-label="Tirar 1 CNPJ"><svg class="rm-icon"><use href="#i-minus"></use></svg></button><span class="rm-qty__val">1</span><button type="button" class="rm-qty__btn" aria-label="Adicionar 1 CNPJ"><svg class="rm-icon"><use href="#i-plus"></use></svg></button></div></div><div class="rm-item__amount"><span class="rm-price">R$ 100,00<small>/mês</small></span></div></div>
+  </div>
+  <div class="rm-item rm-item--new">
+    <span class="rm-item__icon rm-item__icon--mine"><svg class="rm-icon"><use href="#i-clipboard-check"></use></svg></span>
+    <div class="rm-item__main"><div class="rm-item__name"><span class="rm-item__label">Vistoria</span><span class="rm-badge rm-badge--primary">Será contratado</span></div><div class="rm-item__desc">Laudo de vistoria do veículo.</div></div>
+    <div class="rm-item__side"><div class="rm-item__ctrl"><button type="button" class="rm-btn rm-btn--secondary rm-btn--sm"><svg class="rm-icon"><use href="#i-rotate-left"></use></svg>Desfazer</button></div><div class="rm-item__amount"><span class="rm-price">R$ 90,00<small>/mês</small></span></div></div>
+  </div>
+  <div class="rm-item">
+    <span class="rm-item__icon rm-item__icon--shop"><svg class="rm-icon"><use href="#i-robot"></use></svg></span>
+    <div class="rm-item__main"><div class="rm-item__name"><span class="rm-item__label">Agente de IA SDR</span></div><div class="rm-item__desc">IA que faz o primeiro atendimento dos seus leads.</div></div>
+    <div class="rm-item__side"><div class="rm-item__ctrl"><button type="button" class="rm-btn rm-btn--dark rm-btn--sm"><svg class="rm-icon"><use href="#i-plus"></use></svg>Contratar</button></div><div class="rm-item__amount"><span class="rm-price">R$ 996,00<small>/mês</small></span></div></div>
+  </div>
+</div>
+<div class="ds-grid" style="grid-template-columns:repeat(auto-fit,minmax(212px,1fr));margin-top:16px">
+  <div class="rm-usage">
+    <div class="rm-usage__head"><svg class="rm-icon"><use href="#i-building"></use></svg>CNPJ</div>
+    <div class="rm-usage__qty"><b>1</b>CNPJ no plano</div>
+    <div class="rm-progress rm-progress--thin" role="img" aria-label="2 de 2 em uso"><div class="rm-progress__bar" style="width:100%"></div></div>
+    <div class="rm-usage__meta"><b>2</b> de 2 em uso · 1 do plano + 1 adicional</div>
+  </div>
+  <article class="rm-offer">
+    <div class="rm-offer__top"><span class="rm-item__icon rm-item__icon--shop"><svg class="rm-icon"><use href="#i-users"></use></svg></span></div>
+    <div class="rm-offer__name">Mais usuários</div>
+    <div class="rm-offer__desc">Some 1 usuário ao seu plano.</div>
+    <div class="rm-offer__foot"><div><span class="rm-price">R$ 50,00<small>/mês</small></span><span class="rm-price__per">por usuário</span></div><button type="button" class="rm-btn rm-btn--dark rm-btn--sm"><svg class="rm-icon"><use href="#i-plus"></use></svg>Adicionar</button></div>
+  </article>
+  <article class="rm-offer is-selected">
+    <div class="rm-offer__top"><span class="rm-item__icon rm-item__icon--shop"><svg class="rm-icon"><use href="#i-clipboard-check"></use></svg></span><span class="rm-badge rm-badge--primary"><svg class="rm-icon"><use href="#i-check"></use></svg>Adicionado</span></div>
+    <div class="rm-offer__name">Vistoria</div>
+    <div class="rm-offer__desc">Laudo de vistoria do veículo.</div>
+    <div class="rm-offer__foot"><div><span class="rm-price">R$ 90,00<small>/mês</small></span></div><button type="button" class="rm-btn rm-btn--secondary rm-btn--sm"><svg class="rm-icon"><use href="#i-rotate-left"></use></svg>Desfazer</button></div>
+  </article>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ABAS ============================== -->
+    <section class="ds-section" id="abas">
+      <h2>Abas</h2>
+      <p>Aba ativa em negrito com traço vermelho de 3 px; o contador mostra quantos itens há em cada aba. Navegação por setas, Home e End (padrão ARIA de abas).</p>
+      <div class="ds-example">
+        <div class="ds-example__preview ds-example__preview--white" data-example>
+<div class="rm-tabs" role="tablist" aria-label="Exemplo de abas">
+  <button type="button" role="tab" class="rm-tab" aria-selected="true">Resumo</button>
+  <button type="button" role="tab" class="rm-tab" aria-selected="false" tabindex="-1">O que tem no plano<span class="rm-tab__count">4</span></button>
+  <button type="button" role="tab" class="rm-tab" aria-selected="false" tabindex="-1">O que você contratou<span class="rm-tab__count">2</span></button>
+  <button type="button" role="tab" class="rm-tab" aria-selected="false" tabindex="-1">Contratar mais<span class="rm-tab__count">13</span></button>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== BOLETO E EXTRATO ============================== -->
+    <section class="ds-section" id="boleto">
+      <h2>Boleto e extrato</h2>
+      <p>Abrem dentro do próprio modal, com "Voltar para a fatura" no topo e no rodapé. Os dois usam sempre o valor <b>confirmado</b>; se houver alterações pendentes, um alerta avisa. Fatos da fatura em <code>.rm-facts</code>; linha digitável com "Copiar código".</p>
+      <div class="ds-example">
+        <div class="ds-example__preview" data-example>
+<div class="rm-card rm-boleto">
+  <dl class="rm-facts">
+    <div class="is-strong"><dt>Valor</dt><dd>R$ 850,00</dd></div>
+    <div><dt>Vencimento</dt><dd>15/12/2026</dd></div>
+    <div><dt>Beneficiário</dt><dd>Revenda Mais</dd></div>
+    <div><dt>Pagador</dt><dd>35355 - PARAGUAI VEICULOS</dd></div>
+  </dl>
+  <div class="rm-boleto__label">Linha digitável</div>
+  <div class="rm-boleto__code"><code>12345.67890 12345.678901 12345.678901 1 13360000085000</code><button type="button" class="rm-btn rm-btn--dark rm-btn--md"><svg class="rm-icon"><use href="#i-copy"></use></svg>Copiar código</button></div>
+  <div class="rm-boleto__foot">
+    <span class="rm-boleto__note"><svg class="rm-icon"><use href="#i-info"></use></svg>Código de exemplo (protótipo).</span>
+    <div class="rm-actions"><button type="button" class="rm-btn rm-btn--outline-dark rm-btn--md"><svg class="rm-icon"><use href="#i-envelope"></use></svg>Enviar por e-mail</button><button type="button" class="rm-btn rm-btn--primary rm-btn--md"><svg class="rm-icon"><use href="#i-download"></use></svg>Baixar PDF</button></div>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================== MODAL ============================== -->
     <section class="ds-section" id="modal">
       <h2>Modal</h2>
@@ -441,13 +577,14 @@
     <!-- ============================== PADRÃO FATURA ============================== -->
     <section class="ds-section" id="fatura">
       <h2>Padrão: detalhe da fatura</h2>
-      <p>Ordem do conteúdo no modal de Minhas Faturas (ver <a href="index.html">tela completa</a>):</p>
+      <p>Qualquer layout do modal de Minhas Faturas precisa responder, sem esforço, a quatro perguntas (ver <a href="index.html">tela completa</a>):</p>
       <ol style="margin:0 0 0 18px;padding:0;line-height:1.9">
-        <li><b>Resumo</b>: card de total (<code>.rm-hero-card</code>) ao lado de "Como esse valor é formado" (<code>.rm-breakdown</code>).</li>
-        <li><b>1. Seu plano</b>: título com número em círculo (<code>.rm-section__step</code>), preço mensal à direita, legenda e grade 2×2 de <code>.rm-limit-card</code>.</li>
-        <li><b>2. Recursos adicionais</b>: <code>.rm-table--detail</code> com situação, valor no padrão monetário e ação Contratar/Remover.</li>
-        <li><b>Rodapé</b>: alterações pendentes com total antes → depois, Descartar, Confirmar alterações e Fechar.</li>
+        <li><b>Quanto vou pagar e até quando?</b> Box de valor com total, situação, composição, boleto e extrato.</li>
+        <li><b>O que tem no meu plano?</b> Itens incluídos, com o uso de cada um (<code>.rm-item__icon--plan</code>, <code>.rm-usage</code>).</li>
+        <li><b>O que contratei além do plano?</b> Itens contratados com quantidade, valor mensal e Remover (<code>.rm-item__icon--mine</code>).</li>
+        <li><b>O que mais posso contratar?</b> Ampliar o plano e recursos adicionais, com preço e Contratar (<code>.rm-item__icon--shop</code>, <code>.rm-offer</code>).</li>
       </ol>
+      <p style="margin-top:12px">O rodapé mostra as alterações pendentes (total antes → depois), Descartar, Confirmar alterações e Fechar. As cinco versões do protótipo (Passo a passo, Abas, Resumo lateral, Conta detalhada e Três colunas) organizam essas mesmas peças de formas diferentes.</p>
     </section>
   </main>
 </div>

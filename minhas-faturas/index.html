@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/revendamais-ds.css">
+  <link rel="stylesheet" href="css/minhas-faturas-versoes.css">
 </head>
 <body class="rm-body">
 <script src="js/rm-icons.js"></script>
@@ -88,7 +89,7 @@
           <td class="is-nowrap">Dezembro/2026</td>
           <td><a href="#" data-open-fatura>Fatura Ref. Dezembro/2026 35355 - PARAGUAI VEICULOS + Franquia de notas</a></td>
           <td class="rm-num is-nowrap" data-list-total>R$ 850,00</td>
-          <td class="is-center"><span class="rm-badge rm-badge--paid">Pago</span></td>
+          <td class="is-center"><span class="rm-badge rm-badge--paid" data-list-status>Pago</span></td>
           <td class="is-right">
             <div class="rm-dropdown" data-dropdown>
               <button type="button" class="rm-btn rm-btn--dark rm-btn--sm" aria-haspopup="menu" aria-expanded="false" data-dropdown-toggle>
@@ -119,18 +120,27 @@
     </div>
 
     <div class="rm-modal__body" data-modal-body>
-      <!-- Preenchido por js/minhas-faturas.js -->
+      <!-- Preenchido por js/minhas-faturas.js com a versão escolhida (js/versoes/) -->
     </div>
 
     <div class="rm-modal__footer">
       <div class="rm-changes" data-changes aria-live="polite"></div>
       <button type="button" class="rm-btn rm-btn--secondary" data-action="discard" hidden>Descartar</button>
       <button type="button" class="rm-btn rm-btn--primary rm-btn--strong" data-action="confirm" hidden>Confirmar alterações</button>
+      <button type="button" class="rm-btn rm-btn--secondary" data-action="back" hidden><svg class="rm-icon"><use href="#i-chevron-left"></use></svg>Voltar para a fatura</button>
       <button type="button" class="rm-btn rm-btn--secondary" data-action="close">Fechar</button>
     </div>
+
+    <div class="rm-toast" data-toast role="status" aria-live="polite"></div>
   </div>
 </div>
 
+<!-- 5 versões do conteúdo do modal (cada arquivo registra uma versão) -->
+<script src="js/versoes/v1-passo-a-passo.js"></script>
+<script src="js/versoes/v2-abas.js"></script>
+<script src="js/versoes/v3-resumo-lateral.js"></script>
+<script src="js/versoes/v4-conta-detalhada.js"></script>
+<script src="js/versoes/v5-tres-colunas.js"></script>
 <script src="js/minhas-faturas.js"></script>
 </body>
 </html>
