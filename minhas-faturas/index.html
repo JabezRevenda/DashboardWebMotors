@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Faturas · Revenda Mais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/revendamais-ds.css">
+</head>
+<body class="rm-body">
+<script src="js/rm-icons.js"></script>
+
+<!-- =====================================================================
+     NAVBAR (menu geral Revenda Mais)
+     ===================================================================== -->
+<header class="rm-navbar">
+  <a class="rm-navbar__brand" href="#" aria-label="Revenda Mais — página inicial">
+    <svg class="rm-logo" viewBox="0 0 142 40" role="img" aria-hidden="true">
+      <path d="M8.8 24C9.5 18.5 13 15 19 13.2l5.6-5.8c.8-.8 1.6-1.2 2.8-1.2h13.2c1.2 0 2.2.5 3 1.4l4 4.4 5.6 1.2c2.4.6 4 2.2 4.4 4.8" fill="none" stroke="#E22446" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="15" y="32" fill="#fff" stroke="#fff" stroke-width=".6" font-family="Comfortaa, Nunito, sans-serif" font-weight="700" font-size="19.5" textLength="117.5" lengthAdjust="spacingAndGlyphs">revendamais</text>
+    </svg>
+  </a>
+
+  <nav class="rm-navbar__group rm-navbar__group--start" aria-label="Menu principal">
+    <a class="rm-navbar__item rm-navbar__item--accent rm-navbar__item--menu" href="#"><svg class="rm-icon"><use href="#i-bars"></use></svg>Menu</a>
+    <a class="rm-navbar__item rm-navbar__item--icon rm-hide-sm" href="#" title="Veículos" aria-label="Veículos"><svg class="rm-icon"><use href="#i-car"></use></svg></a>
+    <a class="rm-navbar__item rm-navbar__item--icon rm-hide-sm" href="#" title="Clientes" aria-label="Clientes"><svg class="rm-icon"><use href="#i-user"></use></svg></a>
+    <a class="rm-navbar__item rm-navbar__item--icon rm-hide-sm" href="#" title="Financeiro" aria-label="Financeiro"><svg class="rm-icon"><use href="#i-dollar"></use></svg></a>
+    <a class="rm-navbar__item rm-navbar__item--icon rm-hide-sm" href="#" title="Publicação de anúncios" aria-label="Publicação de anúncios"><svg class="rm-icon"><use href="#i-cloud-up"></use></svg></a>
+    <a class="rm-navbar__item rm-navbar__item--icon rm-hide-sm" href="#" title="Avaliações" aria-label="Avaliações"><svg class="rm-icon"><use href="#i-clipboard"></use></svg></a>
+    <a class="rm-navbar__item rm-hide-sm" href="#">NF-e</a>
+    <a class="rm-navbar__item rm-hide-sm" href="#">CRM</a>
+    <a class="rm-navbar__item rm-navbar__item--accent rm-navbar__item--ia" href="#" aria-label="IA Operações"><svg class="rm-icon rm-icon--wand"><use href="#i-wand"></use></svg><span class="rm-hide-xs">IA Operações</span></a>
+  </nav>
+
+  <div class="rm-navbar__group rm-navbar__group--end">
+    <a class="rm-navbar__item rm-navbar__item--rate rm-hide-xs" href="#" aria-label="Avalie esta página"><svg class="rm-icon rm-icon--star"><use href="#i-star"></use></svg><span class="rm-hide-xl">Avalie esta página</span></a>
+    <a class="rm-navbar__item rm-hide-xs" href="#" aria-label="Ouvidoria"><svg class="rm-icon rm-icon--headset"><use href="#i-headset"></use></svg><span class="rm-hide-lg">Ouvidoria</span></a>
+    <a class="rm-navbar__item rm-navbar__item--cockpit rm-hide-xs" href="#" aria-label="Acessar Cockpit"><svg class="rm-icon rm-icon--steering"><use href="#i-steering"></use></svg><span class="rm-hide-lg">Acessar Cockpit</span></a>
+    <a class="rm-navbar__item rm-navbar__item--store" href="#" aria-label="Loja 35355 - PARAGUAI VEICULOS (alterar)"><span class="rm-hide-md">35355 - PARAGUAI VEICULOS</span><svg class="rm-icon"><use href="#i-edit"></use></svg></a>
+    <a class="rm-navbar__item rm-navbar__item--icon rm-hide-xs" href="#" title="Links úteis" aria-label="Links úteis"><svg class="rm-icon rm-icon--link"><use href="#i-link"></use></svg></a>
+    <a class="rm-navbar__item rm-navbar__item--icon" href="#" title="Notificações" aria-label="Notificações"><svg class="rm-icon rm-icon--bell"><use href="#i-bell"></use></svg></a>
+    <button class="rm-navbar__item rm-navbar__user" type="button" aria-haspopup="menu" aria-label="Conta de Jabez">
+      <span class="rm-avatar" aria-hidden="true">
+        <span class="rm-avatar__photo"><svg class="rm-icon"><use href="#i-user"></use></svg></span>
+        <span class="rm-avatar__status"></span>
+      </span>
+      <span class="rm-hide-xs">Jabez</span>
+      <svg class="rm-icon"><use href="#i-caret-down"></use></svg>
+    </button>
+  </div>
+</header>
+
+<!-- =====================================================================
+     PÁGINA · MINHAS FATURAS
+     ===================================================================== -->
+<main class="rm-page" id="conteudo">
+  <h1 class="rm-page__title">Minhas Faturas</h1>
+
+  <nav aria-label="Você está em">
+    <ol class="rm-breadcrumb">
+      <li><svg class="rm-icon"><use href="#i-house"></use></svg><a href="#">Home</a></li>
+      <li><a href="#">Minhas Faturas</a></li>
+      <li aria-current="page">Visualizar</li>
+    </ol>
+  </nav>
+
+  <div class="rm-toolbar">
+    <button type="button" class="rm-btn rm-btn--dark">Meu cartão</button>
+    <button type="button" class="rm-btn rm-btn--secondary">Notas fiscais</button>
+    <button type="button" class="rm-btn rm-btn--outline-danger">Cancelar assinatura</button>
+  </div>
+
+  <p class="rm-results-info">Exibindo 1-1 de 1 resultado.</p>
+
+  <div class="rm-table-wrap">
+    <table class="rm-table rm-table--list">
+      <colgroup>
+        <col style="width:188px"><col><col style="width:150px"><col style="width:96px"><col style="width:148px">
+      </colgroup>
+      <thead>
+        <tr><th scope="col">Mês</th><th scope="col">Descrição</th><th scope="col">Valor</th><th scope="col"><span class="rm-sr-only">Situação</span></th><th scope="col"><span class="rm-sr-only">Ações</span></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="is-nowrap">Dezembro/2026</td>
+          <td><a href="#" data-open-fatura>Fatura Ref. Dezembro/2026 35355 - PARAGUAI VEICULOS</a></td>
+          <td class="rm-num is-nowrap" data-list-total>R$ 0,00</td>
+          <td class="is-center"><span class="rm-badge rm-badge--paid">Pago</span></td>
+          <td class="is-right">
+            <div class="rm-dropdown" data-dropdown>
+              <button type="button" class="rm-btn rm-btn--dark rm-btn--sm" aria-haspopup="menu" aria-expanded="false" data-dropdown-toggle>
+                Ações <svg class="rm-icon"><use href="#i-chevron-down"></use></svg>
+              </button>
+              <ul class="rm-dropdown__menu" role="menu" hidden>
+                <li role="none"><button type="button" role="menuitem" class="rm-dropdown__item" data-open-fatura><svg class="rm-icon"><use href="#i-eye"></use></svg>Visualizar fatura</button></li>
+                <li role="none"><button type="button" role="menuitem" class="rm-dropdown__item"><svg class="rm-icon"><use href="#i-file-invoice"></use></svg>Nota fiscal</button></li>
+              </ul>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<button type="button" class="rm-fab" aria-label="Abrir chat de atendimento"><svg class="rm-icon"><use href="#i-comment"></use></svg></button>
+
+<!-- =====================================================================
+     MODAL · DETALHE DA FATURA (novo conteúdo)
+     ===================================================================== -->
+<div class="rm-modal-backdrop" data-modal-backdrop></div>
+<div class="rm-modal" data-modal>
+  <div class="rm-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="fatura-titulo" tabindex="-1">
+    <div class="rm-modal__header">
+      <h2 class="rm-modal__title" id="fatura-titulo">Minhas Faturas | Dezembro/2026</h2>
+    </div>
+
+    <div class="rm-modal__body" data-modal-body>
+      <!-- Preenchido por js/minhas-faturas.js -->
+    </div>
+
+    <div class="rm-modal__footer">
+      <div class="rm-changes" data-changes aria-live="polite"></div>
+      <button type="button" class="rm-btn rm-btn--secondary" data-action="discard" hidden>Descartar</button>
+      <button type="button" class="rm-btn rm-btn--primary rm-btn--strong" data-action="confirm" hidden>Confirmar alterações</button>
+      <button type="button" class="rm-btn rm-btn--secondary" data-action="close">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/minhas-faturas.js"></script>
+</body>
+</html>

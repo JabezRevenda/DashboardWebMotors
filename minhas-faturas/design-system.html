@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System · Revenda Mais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/revendamais-ds.css">
+  <style>
+    /* Estilos exclusivos da documentação (não fazem parte do DS) */
+    .ds-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
+    .ds-nav { position: sticky; top: var(--rm-navbar-h); align-self: start; height: calc(100vh - var(--rm-navbar-h)); overflow-y: auto; padding: 24px 12px 40px 20px; border-right: 1px solid var(--rm-line); }
+    .ds-nav h4 { margin: 18px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--rm-text-soft); }
+    .ds-nav a { display: block; padding: 4px 8px; border-radius: 4px; font-size: 14px; color: var(--rm-text) !important; }
+    .ds-nav a:hover { background: var(--rm-line); text-decoration: none; }
+    .ds-main { padding: 28px 32px 80px; min-width: 0; }
+    .ds-hero { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-end; padding-bottom: 18px; border-bottom: 1px solid var(--rm-divider); }
+    .ds-hero h1 { margin: 0; font-size: 28px; font-weight: 700; color: var(--rm-text-strong); }
+    .ds-hero p { margin: 6px 0 0; max-width: 760px; color: var(--rm-text-soft); font-size: 15px; }
+    .ds-section { padding: 34px 0 6px; scroll-margin-top: 70px; }
+    .ds-section > h2 { margin: 0 0 4px; font-size: 22px; font-weight: 700; color: var(--rm-text-strong); }
+    .ds-section > p { margin: 0 0 16px; color: var(--rm-text-soft); max-width: 820px; }
+    .ds-sub { margin: 22px 0 10px; font-size: 15px; font-weight: 700; color: var(--rm-text); }
+    .ds-grid { display: grid; gap: 12px; }
+    .ds-grid--swatch { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    .ds-swatch { border: 1px solid var(--rm-line); border-radius: 10px; overflow: hidden; background: #fff; }
+    .ds-swatch__color { height: 72px; display: flex; align-items: flex-end; justify-content: space-between; padding: 6px 8px; font-size: 11px; font-weight: 700; }
+    .ds-swatch__info { padding: 8px 10px 10px; font-size: 12px; line-height: 1.4; }
+    .ds-swatch__info code { font-size: 11.5px; color: var(--rm-text-strong); }
+    .ds-swatch__info span { display: block; color: var(--rm-text-soft); }
+    .ds-example { border: 1px solid var(--rm-line); border-radius: 10px; background: #fff; overflow: hidden; margin-bottom: 14px; }
+    .ds-example__preview { padding: 20px; background: var(--rm-bg); }
+    .ds-example__preview--white { background: #fff; }
+    .ds-example__preview--flush { padding: 0; }
+    .ds-example__code { margin: 0; padding: 12px 16px; background: #2E2E3A; color: #E6E7EE; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; max-height: 260px; }
+    .ds-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ds-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    .ds-table th, .ds-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rm-line); vertical-align: middle; }
+    .ds-table th { background: var(--rm-line); font-weight: 600; font-size: 13px; }
+    .ds-table code { font-size: 12px; color: var(--rm-primary-text); }
+    .ds-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+    .ds-icon { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px 10px; background: #fff; border: 1px solid var(--rm-line); border-radius: 8px; font-size: 11px; color: var(--rm-text-soft); }
+    .ds-icon .rm-icon { font-size: 22px; color: var(--rm-text); }
+    .ds-space { display: flex; align-items: center; gap: 12px; font-size: 13px; margin: 6px 0; }
+    .ds-space__bar { height: 14px; background: var(--rm-primary); border-radius: 3px; }
+    .ds-space code { width: 120px; }
+    .ds-box { width: 120px; height: 72px; background: #fff; border: 1px solid var(--rm-line); display: flex; align-items: center; justify-content: center; font-size: 12px; text-align: center; color: var(--rm-text-soft); }
+    .ds-do { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ds-do > div { border-radius: 8px; padding: 12px 14px; font-size: 13.5px; background: #fff; border: 1px solid var(--rm-line); }
+    .ds-do b { display: block; margin-bottom: 4px; }
+    .ds-do .ok b { color: var(--rm-success-700); } .ds-do .no b { color: var(--rm-danger-700); }
+    .ds-modal-static .rm-modal__dialog { max-height: none; box-shadow: var(--rm-shadow-modal); margin: 0 auto; }
+    @media (max-width: 960px) { .ds-layout { grid-template-columns: 1fr; } .ds-nav { display: none; } .ds-main { padding: 20px 16px 60px; } .ds-do { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="rm-body">
+<script src="js/rm-icons.js"></script>
+
+<header class="rm-navbar">
+  <a class="rm-navbar__brand" href="index.html" aria-label="Ir para a tela Minhas Faturas">
+    <svg class="rm-logo" viewBox="0 0 142 40" aria-hidden="true">
+      <path d="M8.8 24C9.5 18.5 13 15 19 13.2l5.6-5.8c.8-.8 1.6-1.2 2.8-1.2h13.2c1.2 0 2.2.5 3 1.4l4 4.4 5.6 1.2c2.4.6 4 2.2 4.4 4.8" fill="none" stroke="#E22446" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="15" y="32" fill="#fff" stroke="#fff" stroke-width=".6" font-family="Comfortaa, Nunito, sans-serif" font-weight="700" font-size="19.5" textLength="117.5" lengthAdjust="spacingAndGlyphs">revendamais</text>
+    </svg>
+  </a>
+  <div class="rm-navbar__group">
+    <span class="rm-navbar__item rm-navbar__item--accent"><svg class="rm-icon"><use href="#i-layer-group"></use></svg>Design System</span>
+  </div>
+  <div class="rm-navbar__group rm-navbar__group--end">
+    <a class="rm-navbar__item" href="index.html"><svg class="rm-icon"><use href="#i-receipt"></use></svg>Ver tela Minhas Faturas</a>
+  </div>
+</header>
+
+<div class="ds-layout">
+  <nav class="ds-nav" aria-label="Seções do design system">
+    <h4>Fundamentos</h4>
+    <a href="#principios">Princípios</a>
+    <a href="#cores">Cores</a>
+    <a href="#tipografia">Tipografia</a>
+    <a href="#espacamento">Espaçamento</a>
+    <a href="#raio">Raio e sombras</a>
+    <a href="#icones">Ícones</a>
+    <h4>Componentes</h4>
+    <a href="#navbar">Navbar</a>
+    <a href="#pagina">Cabeçalho de página</a>
+    <a href="#botoes">Botões</a>
+    <a href="#badges">Badges e tags</a>
+    <a href="#tabelas">Tabelas</a>
+    <a href="#dinheiro">Valor monetário</a>
+    <a href="#cards">Cards</a>
+    <a href="#uso">Uso do plano</a>
+    <a href="#alertas">Alertas</a>
+    <a href="#modal">Modal</a>
+    <h4>Padrões</h4>
+    <a href="#fatura">Detalhe da fatura</a>
+  </nav>
+
+  <main class="ds-main">
+    <div class="ds-hero">
+      <div>
+        <h1>Design System Revenda Mais</h1>
+        <p>Tokens e componentes extraídos das telas atuais do sistema (navbar, Dashboard e Minhas Faturas) para que novas telas, como o redesenho de Minhas Faturas, mantenham a identidade visual. Tudo vive em <code>css/revendamais-ds.css</code>, com prefixo <code>.rm-</code> e variáveis <code>--rm-*</code>.</p>
+      </div>
+      <span class="rm-badge rm-badge--primary">v1.1 · dezembro/2026</span>
+    </div>
+
+    <!-- ============================== PRINCÍPIOS ============================== -->
+    <section class="ds-section" id="principios">
+      <h2>Princípios</h2>
+      <p>O que faz uma tela "parecer Revenda Mais".</p>
+      <div class="ds-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+        <div class="rm-card" style="padding:16px"><b style="color:var(--rm-text-strong)">As cores são as da navbar</b><p class="rm-section__desc">Azul-escuro <code>#2E2E3A</code> e vermelho <code>#E22446</code>, mais branco e cinzas. Nenhuma outra cor de marca entra no conteúdo das telas (o laranja da estrela fica só no item "Avalie esta página" da navbar).</p></div>
+        <div class="rm-card" style="padding:16px"><b style="color:var(--rm-text-strong)">Vermelho destaca, azul-escuro sustenta</b><p class="rm-section__desc">Vermelho (<code>--rm-primary</code>) para a ação principal, links, números de etapa e o total a pagar. Azul-escuro (<code>--rm-ink</code>) para superfícies de destaque, valores e botões de ação recorrentes.</p></div>
+        <div class="rm-card" style="padding:16px"><b style="color:var(--rm-text-strong)">Fundo lilás muito claro</b><p class="rm-section__desc">Páginas, cabeçalho do modal e linhas de total usam <code>#F7F7FF</code>; cards e tabelas ficam em branco com borda <code>#E9E9F5</code>.</p></div>
+        <div class="rm-card" style="padding:16px"><b style="color:var(--rm-text-strong)">Dinheiro em duas colunas</b><p class="rm-section__desc">"R$" à esquerda e o valor à direita, em azul-escuro; o total a pagar em vermelho. Ver <a href="#dinheiro">Valor monetário</a>.</p></div>
+      </div>
+    </section>
+
+    <!-- ============================== CORES ============================== -->
+    <section class="ds-section" id="cores">
+      <h2>Cores</h2>
+      <p>Valores medidos nas capturas do sistema. A razão de contraste mostrada é a do texto branco (B) e do texto padrão <code>#3C4857</code> (T) sobre a cor.</p>
+      <div data-swatches></div>
+      <div class="ds-do" style="margin-top:14px">
+        <div class="ok"><b>Faça</b>Use um único botão vermelho sólido por área (a ação principal, como "Confirmar alterações"). Ações repetidas em lista ficam em azul-escuro; ações destrutivas em contorno vermelho. Texto vermelho sobre fundo claro usa <code>--rm-red-700</code>.</div>
+        <div class="no"><b>Evite</b>Cores fora da paleta da navbar (laranja, verde-azulado, azul, roxo) no conteúdo das telas. Uso acima do limite e avisos também usam o vermelho. O azul do botão de chat é do widget de atendimento, não da marca. Evite texto pequeno branco sobre <code>--rm-success-400</code> (contraste &lt; 4,5:1): ele existe só para manter a pílula "PAGO" igual à atual.</div>
+      </div>
+    </section>
+
+    <!-- ============================== TIPOGRAFIA ============================== -->
+    <section class="ds-section" id="tipografia">
+      <h2>Tipografia</h2>
+      <p>Família <b>Nunito</b> (Google Fonts) em toda a interface, com números tabulares (<code>.rm-num</code>) em valores. O logotipo usa Comfortaa e não deve ser usado em textos.</p>
+      <table class="ds-table">
+        <thead><tr><th style="width:150px">Token</th><th style="width:90px">Tamanho</th><th>Exemplo</th><th style="width:240px">Uso</th></tr></thead>
+        <tbody data-type-scale></tbody>
+      </table>
+    </section>
+
+    <!-- ============================== ESPAÇAMENTO ============================== -->
+    <section class="ds-section" id="espacamento">
+      <h2>Espaçamento</h2>
+      <p>Escala de 4 px. As páginas usam 17 px de margem lateral (<code>--rm-page-px</code>), como na tela atual.</p>
+      <div data-spacing></div>
+      <h3 class="ds-sub">Medidas de layout</h3>
+      <table class="ds-table">
+        <thead><tr><th>Token</th><th>Valor</th><th>Onde</th></tr></thead>
+        <tbody>
+          <tr><td><code>--rm-navbar-h</code></td><td>56px</td><td>Altura da navbar</td></tr>
+          <tr><td><code>--rm-brand-w</code></td><td>240px</td><td>Área do logo (largura do menu lateral); o logo fica centralizado</td></tr>
+          <tr><td><code>--rm-page-px</code></td><td>17px</td><td>Margem lateral do conteúdo</td></tr>
+          <tr><td><code>--rm-ctl-h</code></td><td>36px</td><td>Altura dos botões padrão</td></tr>
+          <tr><td><code>--rm-modal-w</code></td><td>980px</td><td>Largura do modal de fatura</td></tr>
+          <tr><td><code>--rm-modal-top</code></td><td>34px</td><td>Distância do modal ao topo (sobrepõe a navbar, como na tela atual)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============================== RAIO E SOMBRAS ============================== -->
+    <section class="ds-section" id="raio">
+      <h2>Raio e sombras</h2>
+      <div class="ds-row">
+        <div class="ds-box" style="border-radius:var(--rm-radius-xs)">xs · 3px<br>tag</div>
+        <div class="ds-box" style="border-radius:var(--rm-radius-sm)">sm · 4px<br>botão, modal</div>
+        <div class="ds-box" style="border-radius:var(--rm-radius-md)">md · 8px</div>
+        <div class="ds-box" style="border-radius:var(--rm-radius-lg)">lg · 12px<br>card</div>
+        <div class="ds-box" style="border-radius:var(--rm-radius-pill);width:150px">pill · 999px<br>pílula</div>
+      </div>
+      <div class="ds-row" style="margin-top:16px">
+        <div class="ds-box" style="box-shadow:var(--rm-shadow-card)">shadow-card</div>
+        <div class="ds-box" style="box-shadow:var(--rm-shadow-pop)">shadow-pop<br>dropdown</div>
+        <div class="ds-box" style="box-shadow:var(--rm-shadow-modal)">shadow-modal</div>
+        <div class="ds-box" style="box-shadow:var(--rm-shadow-fab)">shadow-fab</div>
+      </div>
+    </section>
+
+    <!-- ============================== ÍCONES ============================== -->
+    <section class="ds-section" id="icones">
+      <h2>Ícones</h2>
+      <p>Font Awesome Free 6 (sólidos), em sprite SVG (<code>js/rm-icons.js</code>), sem depender de CDN. O ícone herda a cor e o tamanho do texto: <code>&lt;svg class="rm-icon"&gt;&lt;use href="#i-car"&gt;&lt;/use&gt;&lt;/svg&gt;</code>. O volante de "Acessar Cockpit" é desenho próprio.</p>
+      <div class="ds-icons" data-icons></div>
+    </section>
+
+    <!-- ============================== NAVBAR ============================== -->
+    <section class="ds-section" id="navbar">
+      <h2>Navbar</h2>
+      <p>Moldura fixa de todas as telas. Itens só com ícone têm largura fixa (59 px); blocos de destaque usam <code>.rm-navbar__item--accent</code>. Em telas menores os rótulos recolhem por prioridade com <code>.rm-hide-xl</code> (≤1880), <code>-lg</code> (≤1640), <code>-md</code> (≤1400), <code>-sm</code> (≤1180) e <code>-xs</code> (≤860). A versão completa está em <a href="index.html">index.html</a>.</p>
+      <div class="ds-example">
+        <div class="ds-example__preview ds-example__preview--flush" data-example>
+<div class="rm-navbar" style="position:relative">
+  <span class="rm-navbar__brand" style="flex-basis:180px"><svg class="rm-logo" viewBox="0 0 142 40" aria-hidden="true"><path d="M8.8 24C9.5 18.5 13 15 19 13.2l5.6-5.8c.8-.8 1.6-1.2 2.8-1.2h13.2c1.2 0 2.2.5 3 1.4l4 4.4 5.6 1.2c2.4.6 4 2.2 4.4 4.8" fill="none" stroke="#E22446" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="15" y="32" fill="#fff" stroke="#fff" stroke-width=".6" font-family="Comfortaa, Nunito, sans-serif" font-weight="700" font-size="19.5" textLength="117.5" lengthAdjust="spacingAndGlyphs">revendamais</text></svg></span>
+  <a class="rm-navbar__item rm-navbar__item--accent rm-navbar__item--menu" href="#"><svg class="rm-icon"><use href="#i-bars"></use></svg>Menu</a>
+  <a class="rm-navbar__item rm-navbar__item--icon" href="#" aria-label="Veículos"><svg class="rm-icon"><use href="#i-car"></use></svg></a>
+  <a class="rm-navbar__item" href="#">CRM</a>
+  <a class="rm-navbar__item rm-navbar__item--accent" href="#"><svg class="rm-icon rm-icon--wand"><use href="#i-wand"></use></svg>IA Operações</a>
+  <a class="rm-navbar__item rm-navbar__item--rate" href="#"><svg class="rm-icon rm-icon--star"><use href="#i-star"></use></svg>Avalie esta página</a>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CABEÇALHO ============================== -->
+    <section class="ds-section" id="pagina">
+      <h2>Cabeçalho de página</h2>
+      <p>Título de 20 px com linha divisória, breadcrumb com ícone de casa e barra de ações alinhada à direita.</p>
+      <div class="ds-example">
+        <div class="ds-example__preview" data-example>
+<h1 class="rm-page__title">Minhas Faturas</h1>
+<ol class="rm-breadcrumb">
+  <li><svg class="rm-icon"><use href="#i-house"></use></svg><a href="#">Home</a></li>
+  <li><a href="#">Minhas Faturas</a></li>
+  <li aria-current="page">Visualizar</li>
+</ol>
+<div class="rm-toolbar">
+  <button type="button" class="rm-btn rm-btn--dark">Meu cartão</button>
+  <button type="button" class="rm-btn rm-btn--secondary">Notas fiscais</button>
+  <button type="button" class="rm-btn rm-btn--outline-danger">Cancelar assinatura</button>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== BOTÕES ============================== -->
+    <section class="ds-section" id="botoes">
+      <h2>Botões</h2>
+      <p>Altura 36 px, raio 4 px, texto 15 px. Variantes de cor + tamanhos <code>--sm</code> (22 px, ações em tabela) e <code>--md</code> (30 px).</p>
+      <div class="ds-example">
+        <div class="ds-example__preview ds-example__preview--white" data-example>
+<div class="ds-row">
+  <button type="button" class="rm-btn rm-btn--primary">Primário (vermelho)</button>
+  <button type="button" class="rm-btn rm-btn--dark">Escuro (azul-escuro)</button>
+  <button type="button" class="rm-btn rm-btn--secondary">Secundário</button>
+  <button type="button" class="rm-btn rm-btn--outline-dark">Contorno escuro</button>
+  <button type="button" class="rm-btn rm-btn--outline-danger">Remover</button>
+  <button type="button" class="rm-btn rm-btn--primary" disabled>Desabilitado</button>
+</div>
+<div class="ds-row" style="margin-top:12px">
+  <button type="button" class="rm-btn rm-btn--dark"><svg class="rm-icon"><use href="#i-plus"></use></svg>Incluir</button>
+  <button type="button" class="rm-btn rm-btn--dark rm-btn--square" aria-label="Buscar"><svg class="rm-icon"><use href="#i-search"></use></svg></button>
+  <button type="button" class="rm-btn rm-btn--dark rm-btn--sm">Ações <svg class="rm-icon"><use href="#i-chevron-down"></use></svg></button>
+  <button type="button" class="rm-btn rm-btn--dark rm-btn--sm">Contratar</button>
+  <button type="button" class="rm-btn rm-btn--outline-danger rm-btn--sm">Remover</button>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== BADGES ============================== -->
+    <section class="ds-section" id="badges">
+      <h2>Badges e tags</h2>
+      <p><code>.rm-badge--paid</code> reproduz a pílula "PAGO" da listagem; as variantes claras servem a estados dentro do conteúdo. <code>.rm-tag</code> é a etiqueta quadrada do Dashboard ("Finalizado").</p>
+      <div class="ds-example">
+        <div class="ds-example__preview ds-example__preview--white" data-example>
+<div class="ds-row">
+  <span class="rm-badge rm-badge--paid">Pago</span>
+  <span class="rm-badge rm-badge--success"><svg class="rm-icon"><use href="#i-check"></use></svg>Ativo</span>
+  <span class="rm-badge rm-badge--primary"><svg class="rm-icon"><use href="#i-warning"></use></svg>50 acima do limite</span>
+  <span class="rm-badge rm-badge--danger">Vencida</span>
+  <span class="rm-badge rm-badge--neutral">Não contratado</span>
+  <span class="rm-badge rm-badge--ink">Será contratado</span>
+  <span class="rm-badge rm-badge--primary">Novo</span>
+  <span class="rm-tag">Finalizado</span>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TABELAS ============================== -->
+    <section class="ds-section" id="tabelas">
+      <h2>Tabelas</h2>
+      <p><b>Lista</b> (<code>.rm-table--list</code>): cabeçalho lilás e linhas brancas, como em Minhas Faturas. <b>Detalhe</b> (<code>.rm-table--detail</code>): cabeçalho com borda e linhas divididas, como o conteúdo do modal; use <code>tr.is-total</code> para totais e <code>tr.is-muted</code> para itens inativos.</p>
+      <div class="ds-example">
+        <div class="ds-example__preview" data-example>
+<p class="rm-results-info">Exibindo 1-1 de 1 resultado.</p>
+<table class="rm-table rm-table--list">
+  <thead><tr><th>Mês</th><th>Descrição</th><th>Valor</th><th></th><th></th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Dezembro/2026</td>
+      <td><a href="#">Fatura Ref. Dezembro/2026 35355 - PARAGUAI VEICULOS</a></td>
+      <td class="rm-num">R$ 1.946,00</td>
+      <td class="is-center"><span class="rm-badge rm-badge--paid">Pago</span></td>
+      <td class="is-right"><button type="button" class="rm-btn rm-btn--dark rm-btn--sm">Ações <svg class="rm-icon"><use href="#i-chevron-down"></use></svg></button></td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      </div>
+      <div class="ds-example">
+        <div class="ds-example__preview ds-example__preview--white" data-example>
+<table class="rm-table rm-table--detail">
+  <thead><tr><th>Recurso</th><th>Situação</th><th class="is-right">Valor</th><th class="is-right">Ação</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Renave</td>
+      <td><span class="rm-badge rm-badge--success"><svg class="rm-icon"><use href="#i-check"></use></svg>Ativo</span></td>
+      <td class="is-right"><span class="rm-money"><span class="rm-money__cur">R$</span><span class="rm-money__val">30,00</span></span></td>
+      <td class="is-right"><button type="button" class="rm-btn rm-btn--outline-danger rm-btn--sm">Remover</button></td>
+    </tr>
+    <tr class="is-muted">
+      <td>Vistoria</td>
+      <td><span class="rm-badge rm-badge--neutral">Não contratado</span></td>
+      <td class="is-right"><span class="rm-money rm-money--muted"><span class="rm-money__cur">R$</span><span class="rm-money__val">90,00</span></span></td>
+      <td class="is-right"><button type="button" class="rm-btn rm-btn--dark rm-btn--sm">Contratar</button></td>
+    </tr>
+    <tr class="is-total">
+      <td colspan="2">Total de recursos adicionais ativos</td>
+      <td class="is-right"><span class="rm-money"><span class="rm-money__cur">R$</span><span class="rm-money__val">30,00</span></span></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== DINHEIRO ============================== -->
+    <section class="ds-section" id="dinheiro">
+      <h2>Valor monetário</h2>
+      <p>Padrão herdado do modal atual: "R$" em texto padrão e o valor alinhado à direita, em azul-escuro semibold. O total a pagar usa <code>.rm-money--strong</code> (vermelho); negativos <code>.rm-money--neg</code>; itens sem custo mostram "Grátis".</p>
+      <div class="ds-example">
+        <div class="ds-example__preview ds-example__preview--white" data-example>
+<div class="ds-row" style="gap:28px">
+  <span class="rm-money"><span class="rm-money__cur">R$</span><span class="rm-money__val">550,00</span></span>
+  <span class="rm-money rm-money--strong"><span class="rm-money__cur">R$</span><span class="rm-money__val">1.946,00</span></span>
+  <span class="rm-money rm-money--neg"><span class="rm-money__cur">R$</span><span class="rm-money__val">-430,00</span></span>
+  <span class="rm-money rm-money--muted"><span class="rm-money__cur">R$</span><span class="rm-money__val">90,00</span></span>
+  <span class="rm-money rm-money--free"><span class="rm-money__cur"></span><span class="rm-money__val">Grátis</span></span>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CARDS ============================== -->
+    <section class="ds-section" id="cards">
+      <h2>Cards</h2>
+      <p>Branco, borda <code>#E9E9F5</code>, raio 12 px. O card de indicador segue o Dashboard; o card de total é a superfície de maior destaque da fatura: azul-escuro da navbar, borda superior vermelha e o "teto do carro" do logo em vermelho como marca d'água.</p>
+      <div class="ds-example">
+        <div class="ds-example__preview" data-example>
+<div class="ds-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <div class="rm-card rm-stat-card">
+    <div class="rm-stat-card__title">Veículos no estoque</div>
+    <div class="rm-stat-card__icon"><svg class="rm-icon"><use href="#i-car"></use></svg></div>
+    <div class="rm-stat-card__value">0</div>
+    <div class="rm-stat-card__foot">Próprios/Consignados: 0/0</div>
+  </div>
+  <div class="rm-hero-card">
+    <div class="rm-hero-card__label">Total da fatura de dezembro</div>
+    <div class="rm-hero-card__value">R$ 1.946,00</div>
+    <div class="rm-hero-card__hint">Plano mensal + adicionais do plano + recursos adicionais</div>
+  </div>
+  <div class="rm-card rm-breakdown">
+    <div class="rm-breakdown__title">Como esse valor é formado</div>
+    <div class="rm-breakdown__row"><span class="rm-breakdown__label"><span class="rm-breakdown__num">1</span>Plano mensal</span><span class="rm-money"><span class="rm-money__cur">R$</span><span class="rm-money__val">550,00</span></span></div>
+    <div class="rm-breakdown__row rm-breakdown__row--total"><span>Total a pagar</span><span class="rm-money rm-money--strong"><span class="rm-money__cur">R$</span><span class="rm-money__val">550,00</span></span></div>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== USO ============================== -->
+    <section class="ds-section" id="uso">
+      <h2>Uso do plano</h2>
+      <p>Card de limite com barra de uso em dois segmentos (azul-escuro = dentro do plano, vermelho = acima) e stepper para contratar pacotes adicionais.</p>
+      <div class="ds-example">
+        <div class="ds-example__preview" data-example>
+<div class="rm-legend">
+  <span class="rm-legend__item"><span class="rm-legend__swatch" style="background:var(--rm-ink)"></span>Em uso, dentro do que o plano libera</span>
+  <span class="rm-legend__item"><span class="rm-legend__swatch" style="background:var(--rm-primary)"></span>Em uso, acima do que o plano libera</span>
+</div>
+<article class="rm-card rm-limit-card" style="max-width:440px">
+  <div class="rm-limit-card__top">
+    <div>
+      <div class="rm-limit-card__label"><svg class="rm-icon"><use href="#i-users"></use></svg>Usuários</div>
+      <div class="rm-limit-card__capacity" style="margin-top:8px"><span class="rm-limit-card__value">10</span><span class="rm-limit-card__unit">usuários</span></div>
+    </div>
+    <span class="rm-badge rm-badge--primary"><svg class="rm-icon"><use href="#i-warning"></use></svg>50 acima do limite</span>
+  </div>
+  <div class="rm-limit-card__meta"><span>Incluídos no plano</span><span>Em uso: <b>60</b></span></div>
+  <div class="rm-progress" role="img" aria-label="Uso: 60 de 10">
+    <div class="rm-progress__bar" style="width:16.67%"></div>
+    <div class="rm-progress__bar rm-progress__bar--over" style="width:83.33%"></div>
+  </div>
+  <div class="rm-limit-card__foot">
+    <div class="rm-stepper">
+      <button type="button" class="rm-btn rm-btn--square" disabled aria-label="Nenhum adicional para remover"><svg class="rm-icon"><use href="#i-minus"></use></svg></button>
+      <button type="button" class="rm-btn rm-btn--dark rm-btn--block"><svg class="rm-icon"><use href="#i-plus"></use></svg>Adicionar 1 usuário</button>
+    </div>
+    <div class="rm-limit-card__price">+R$ 50,00/mês a cada 1 usuário</div>
+  </div>
+</article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ALERTAS ============================== -->
+    <section class="ds-section" id="alertas">
+      <h2>Alertas</h2>
+      <div class="ds-example">
+        <div class="ds-example__preview ds-example__preview--white" data-example>
+<div class="ds-grid">
+  <div class="rm-alert rm-alert--success" role="status"><svg class="rm-icon"><use href="#i-circle-check"></use></svg>Alterações confirmadas. O total da fatura foi atualizado.</div>
+  <div class="rm-alert rm-alert--info"><svg class="rm-icon"><use href="#i-info"></use></svg>As mudanças só valem depois de você confirmar.</div>
+  <div class="rm-alert rm-alert--primary"><svg class="rm-icon"><use href="#i-warning"></use></svg>Você está usando mais do que o plano libera.</div>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== MODAL ============================== -->
+    <section class="ds-section" id="modal">
+      <h2>Modal</h2>
+      <p>980 px de largura, a 34 px do topo, cabeçalho em <code>#F7F7FF</code> com título de 20 px e rodapé com "Fechar" à direita. O corpo rola; cabeçalho e rodapé ficam fixos. Quando há alterações pendentes, o rodapé mostra o resumo (<code>.rm-changes</code>) e as ações Descartar / Confirmar.</p>
+      <div class="ds-example">
+        <div class="ds-example__preview ds-modal-static" data-example>
+<div class="rm-modal__dialog" role="dialog" aria-label="Exemplo de modal">
+  <div class="rm-modal__header"><h2 class="rm-modal__title">Minhas Faturas | Dezembro/2026</h2></div>
+  <div class="rm-modal__body"><p class="rm-section__desc">Conteúdo do modal…</p></div>
+  <div class="rm-modal__footer">
+    <div class="rm-changes">
+      <span class="rm-changes__icon"><svg class="rm-icon"><use href="#i-warning"></use></svg></span>
+      <span><span class="rm-changes__title">1 alteração não confirmada</span><br>
+      <span class="rm-changes__detail">Total da fatura: <s>R$ 1.946,00</s> → <b>R$ 1.996,00</b></span></span>
+    </div>
+    <button type="button" class="rm-btn rm-btn--secondary">Descartar</button>
+    <button type="button" class="rm-btn rm-btn--primary rm-btn--strong">Confirmar alterações</button>
+    <button type="button" class="rm-btn rm-btn--secondary">Fechar</button>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PADRÃO FATURA ============================== -->
+    <section class="ds-section" id="fatura">
+      <h2>Padrão: detalhe da fatura</h2>
+      <p>Ordem do conteúdo no modal de Minhas Faturas (ver <a href="index.html">tela completa</a>):</p>
+      <ol style="margin:0 0 0 18px;padding:0;line-height:1.9">
+        <li><b>Resumo</b>: card de total (<code>.rm-hero-card</code>) ao lado de "Como esse valor é formado" (<code>.rm-breakdown</code>).</li>
+        <li><b>1. Seu plano</b>: título com número em círculo (<code>.rm-section__step</code>), preço mensal à direita, legenda e grade 2×2 de <code>.rm-limit-card</code>.</li>
+        <li><b>2. Recursos adicionais</b>: <code>.rm-table--detail</code> com situação, valor no padrão monetário e ação Contratar/Remover.</li>
+        <li><b>Rodapé</b>: alterações pendentes com total antes → depois, Descartar, Confirmar alterações e Fechar.</li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  /* ---------- Paleta ---------- */
+  var groups = [
+    ['Vermelho Revenda Mais (--rm-primary)', [['--rm-red-500', 'Menu, IA Operações, ação principal, links, total a pagar'], ['--rm-red-600', 'Hover'], ['--rm-red-700', 'Texto vermelho sobre fundo claro'], ['--rm-red-100', 'Bordas suaves'], ['--rm-red-50', 'Fundos suaves']]],
+    ['Azul-escuro Revenda Mais (--rm-ink)', [['--rm-navy-900', 'Navbar, card de total, botões escuros, valores'], ['--rm-navy-800', 'Hover'], ['--rm-navy-700', 'Texto escuro secundário'], ['--rm-navy-100', 'Bordas suaves'], ['--rm-navy-50', 'Fundos suaves']]],
+    ['Neutros', [['--rm-bg', 'Fundo de página e cabeçalho do modal'], ['--rm-surface', 'Cards e tabelas'], ['--rm-line', 'Bordas e cabeçalho de lista'], ['--rm-line-strong', 'Borda de cabeçalho de tabela'], ['--rm-divider', 'Linha do título da página'], ['--rm-gray-100', 'Botão secundário'], ['--rm-gray-500', 'Texto desabilitado']]],
+    ['Texto', [['--rm-text', 'Texto padrão'], ['--rm-text-strong', 'Rótulos em negrito'], ['--rm-text-muted', 'Títulos de cards do dashboard'], ['--rm-text-soft', 'Textos de apoio']]],
+    ['Feedback', [['--rm-success-500', 'Tag "Finalizado"'], ['--rm-success-400', 'Pílula "PAGO"'], ['--rm-success-700', 'Texto de sucesso'], ['--rm-success-50', 'Fundo de sucesso'], ['--rm-info-500', 'Botão de chat (widget externo)']]]
+  ];
+  var css = getComputedStyle(document.documentElement);
+  function hex(v) { return css.getPropertyValue(v).trim().toUpperCase(); }
+  function lum(h) {
+    var c = [1, 3, 5].map(function (i) { var x = parseInt(h.substr(i, 2), 16) / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); });
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+  }
+  function ratio(a, b) { var l1 = lum(a), l2 = lum(b); return ((Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05)).toFixed(1).replace('.', ','); }
+  var html = '';
+  groups.forEach(function (g) {
+    html += '<h3 class="ds-sub">' + g[0] + '</h3><div class="ds-grid ds-grid--swatch">';
+    g[1].forEach(function (t) {
+      var h = hex(t[0]);
+      var light = lum(h) > .45;
+      html += '<div class="ds-swatch"><div class="ds-swatch__color" style="background:' + h + ';color:' + (light ? '#3C4857' : '#fff') + (h === '#FFFFFF' ? ';border-bottom:1px solid #E9E9F5' : '') + '"><span>B ' + ratio(h, '#FFFFFF') + '</span><span>T ' + ratio(h, '#3C4857') + '</span></div>' +
+        '<div class="ds-swatch__info"><code>' + t[0] + '</code><span>' + h + ' · ' + t[1] + '</span></div></div>';
+    });
+    html += '</div>';
+  });
+  document.querySelector('[data-swatches]').innerHTML = html;
+
+  /* ---------- Tipografia ---------- */
+  var scale = [
+    ['--rm-fs-5xl', 700, 'R$ 1.946,00', 'Números de destaque'],
+    ['--rm-fs-4xl', 700, 'R$ 550,00', 'Preço do plano'],
+    ['--rm-fs-2xl', 500, 'Minhas Faturas | Dezembro/2026', 'Título de página e de modal'],
+    ['--rm-fs-xl', 400, '<b>Seu plano:</b> 2018 - Pacote 1.0', 'Título de seção'],
+    ['--rm-fs-lg', 400, 'Acessar Cockpit', 'Navbar'],
+    ['--rm-fs-base', 400, 'Meu cartão', 'Botões'],
+    ['--rm-fs-md', 400, 'Home › Minhas Faturas › Visualizar', 'Corpo, breadcrumb, cabeçalho de tabela'],
+    ['--rm-fs-sm', 400, 'Fatura Ref. Dezembro/2026 35355', 'Células de tabela, apoio'],
+    ['--rm-fs-xs', 700, 'COMO ESSE VALOR É FORMADO', 'Rótulos, pílulas']
+  ];
+  document.querySelector('[data-type-scale]').innerHTML = scale.map(function (s) {
+    return '<tr><td><code>' + s[0] + '</code></td><td>' + css.getPropertyValue(s[0]).trim() + ' · ' + s[1] + '</td><td style="font-size:var(' + s[0] + ');font-weight:' + s[1] + ';line-height:1.25;color:var(--rm-text)">' + s[2] + '</td><td>' + s[3] + '</td></tr>';
+  }).join('');
+
+  /* ---------- Espaçamento ---------- */
+  document.querySelector('[data-spacing]').innerHTML = [1, 2, 3, 4, 5, 6, 8, 10].map(function (n) {
+    var v = css.getPropertyValue('--rm-space-' + n).trim();
+    return '<div class="ds-space"><code>--rm-space-' + n + '</code><span style="width:44px">' + v + '</span><span class="ds-space__bar" style="width:' + v + '"></span></div>';
+  }).join('');
+
+  /* ---------- Ícones ---------- */
+  document.querySelector('[data-icons]').innerHTML = Array.prototype.map.call(document.querySelectorAll('symbol[id^="i-"]'), function (s) {
+    return '<div class="ds-icon"><svg class="rm-icon"><use href="#' + s.id + '"></use></svg>' + s.id + '</div>';
+  }).join('');
+
+  /* ---------- Código dos exemplos ---------- */
+  function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  document.querySelectorAll('[data-example]').forEach(function (el) {
+    var src = el.innerHTML.replace(/^\n+|\s+$/g, '');
+    var pre = document.createElement('pre');
+    pre.className = 'ds-example__code';
+    pre.innerHTML = '<code>' + escapeHtml(src) + '</code>';
+    el.parentNode.appendChild(pre);
+  });
+  document.querySelectorAll('.ds-example__preview a[href="#"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
+})();
+</script>
+</body>
+</html>
